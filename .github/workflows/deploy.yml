@@ -31,6 +31,14 @@ jobs:
       - run: npm run export:cf
         env:
           NEXT_PUBLIC_SITE_URL: https://faizullah-shaik.github.io
+          # URL of the "Ask my résumé" Worker (repo variable). Empty keeps the chat hidden.
+          NEXT_PUBLIC_CHAT_URL: ${{ vars.CHAT_URL }}
+      - name: Lighthouse + build stamp (footer shows run, commit and scores)
+        run: |
+          if [ -f scripts/build-stamp.mjs ]; then node scripts/build-stamp.mjs; fi
+        env:
+          SOURCE_REPOSITORY: faizullah-shaik/portfolio
+        continue-on-error: true
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
